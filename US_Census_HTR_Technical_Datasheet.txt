@@ -1,0 +1,109 @@
+================================================================================
+TECHNICAL DATASHEET: U.S. FEDERAL CENSUS ARCHIVAL HTR & MULTIMODAL CORPUS (1790-1930)
+================================================================================
+Prepared for: GitHub Pages Technical Documentation & Enterprise AI Data Licensing
+Entity: [Family Holding Company LLC — Placeholder for LLC Name & Contact]
+Distribution Model: Non-Exclusive Enterprise Data Lease / Evaluation Sample Available
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE OVERVIEW
+--------------------------------------------------------------------------------
+This corpus is an unencumbered, preservation-grade historical Handwritten Text
+Recognition (HTR) and multimodal document understanding dataset spanning 140 years
+of U.S. Federal Census records (1790–1930).
+
+Digitized directly from original first-generation National Archives and Records
+Administration (NARA) silver-halide master microfilms—prior to NARA's permanent
+discontinuation of silver-halide microfilm sales ~15 years ago—the archive comprises
+~12,000,000 lossless 3,000 DPI TIFF (.TIF) page scans (~120 TB total).
+
+The 1790–1860 core subset (~3,000,000 .TIF images) is pre-mapped across ~12,000 master
+folder directories aligned with official NARA Census catalog numbers, pairing stamped
+page numbers with ~18,000,000 double-keyed, expert-verified head-of-household
+ground-truth records across ~58,000 distinct 18th and 19th century cursive hands.
+
+--------------------------------------------------------------------------------
+2. KEY CORPUS METRICS & SPECIFICATIONS
+--------------------------------------------------------------------------------
+* Total Image Count:         ~12,000,000 pages (1790–1930 decennial series)
+* Mapped HTR Core (1790-1860): ~3,000,000 pages (~30 TB) + ~18,000,000 index lines
+* Unindexed Expansion (1870-1930): ~9,000,000 pages (~90 TB)
+* Total Storage Footprint:   ~120 TB (maintained on dual verified HDD mirrors)
+* Image Format & Resolution: Uncompressed / Lossless TIFF (.TIF) at ~3,000 DPI
+* Average File Size:         ~10 MB per .TIF image (vs ~400 KB web .JPGs)
+* Capture Hardware & Pipeline: NextScan FlexScan roll-film scanners w/ Fusion
+* Writer / Hand Diversity:   ~58,000 distinct census enumerator cursive styles
+* Ground-Truth Format:       80 character pipe (|) delimited ASCII text file
+* Directory Architecture:    ~12,0000 top-level folders matching the NARA catalog
+
+--------------------------------------------------------------------------------
+3. WHY 3,000 DPI .TIF MASTERS OUTPERFORM WEB .JPG DERIVATIVES
+--------------------------------------------------------------------------------
+Publicly accessible census images on web portals are heavily compressed (~400 KB)
+.JPG derivatives created decades ago at lower resolutions (typically 200–300 DPI).
+Lossy JPEG compression smears fine ink strokes, hairlines, ligatures, pencil
+marginalia, and faded ledger lines.
+
+Captured on industrial NextScan FlexScan ribbon transports at ~3,000 DPI (~10 MB
+per file), these .TIF masters preserve micro-tonal stroke gradients and paper
+texture intact—delivering superior feature extraction for Vision-Language Models
+(VLMs), layout parsers, and Handwritten Text Recognition (HTR) training.
+
+--------------------------------------------------------------------------------
+4. GROUND-TRUTH PROVENANCE & DOMAIN ACCURACY (1790–1860)
+--------------------------------------------------------------------------------
+* Specialist Genealogical Compilation: The underlying 1790–1860 index was compiled
+  by Accelerated Indexing Systems International (AISI) under Ronald Vern Jackson,
+  utilizing seasoned 19th-century genealogy specialists versed in archaic names,
+  colonial abbreviations (e.g., Wm., Jno., Thos.) and historical county boundaries.
+* Independent Double-Keyed Transcription (1986–1987): Transcribed via a dedicated
+  offshore double-keypunching contract directly from publicly distributed LDS
+  Computer Output Microfilm (COM) = microfiche reference sets into an 80 character 
+  pipe (|) delimited ASCII record (~18 million lines) alphabetical index sort by 
+  surname, given name, census year, state, county, town, page number.
+* Chain of Title & Legal Readiness:
+  1. Direct acquisition of original NARA silver-halide master rolls (1790–1930)
+  2. In-house archival digitization on dual NextScan FlexScan units (2008–2011).
+  3. Independent 1986–1987 ASCII keypunching with zero third-party licensing
+     encumbrances or paywall-scraping exposure.
+
+--------------------------------------------------------------------------------
+5. DIRECTORY STRUCTURE & SCHEMA OVERVIEW
+--------------------------------------------------------------------------------
+Top-level storage is organized into 12,000 primary folders corresponding directly
+to official NARA microfilm publication catalog numbers, enabling deterministic
+ingestion into cloud object storage (GCS, AWS S3, Azure Blob):
+
+  /NARA_CENSUS_CORPUS/
+  ├── 01_1790_M637/   (First Census of the United States — Mapped .TIF + ASCII)
+  ├── 02_1800_M32/    (Second Census of the United States — Mapped .TIF + ASCII)
+  ├── 03_1810_M252/   (Third Census of the United States — Mapped .TIF + ASCII)
+  ├── 04_1820_M33/    (Fourth Census of the United States — Mapped .TIF + ASCII)
+  ├── 05_1830_M19/    (Fifth Census of the United States — Mapped .TIF + ASCII)
+  ├── 06_1840_M704/   (Sixth Census of the United States — Mapped .TIF + ASCII)
+  ├── 07_1850_M432/   (Seventh Census of the United States — Mapped .TIF + ASCII)
+  ├── 08_1860_M653/   (Eighth Census of the United States — Mapped .TIF + ASCII)
+  ├── 09_1870_M593/   (Ninth Census — 3,000 DPI .TIF Masters)
+  ├── 10_1880_T9/     (Tenth Census — 3,000 DPI .TIF Masters)
+  ├── 11_1900_T623_1910_T624_1920_T625_T626_1930/ (Twelfth–Fifteenth Censuses —
+  └── 3,000 DPI .TIF Masters)
+
+* Record Alignment (1790–1860): Each 80-character ASCII record maps surname,
+  given name, state, county, township/locality, census year, and stamped ledger
+  page number directly to its corresponding 3,000 DPI .TIF page file.
+
+--------------------------------------------------------------------------------
+6. EVALUATION SAMPLE KIT & ENTERPRISE LEASING OPTIONS
+--------------------------------------------------------------------------------
+* Technical Evaluation Sample (Available Upon Request / Hugging Face Preview):
+  A representative benchmark pack containing 386 sample 3,000 DPI .TIF pages across
+  multiple census decades and enumerator hands, paired with mapped 80-character
+  ASCII ground-truth index lines (~5k householders) records and SHA-256 verification manifests.
+* Enterprise Licensing Structure:
+  - Non-Exclusive Multi-Year / Perpetual AI Training Lease (Full 120 TB Corpus or
+    1790–1860 Mapped HTR Core).
+  - Bulk Delivery via Enterprise Transfer Appliance (Google Transfer Appliance,
+    AWS Snowball, Azure Data Box) or verified physical RAID/HDD transfer.
+
+Contact: [Managing Members / LLC Email & LinkedIn URL]
+================================================================================
